@@ -1,0 +1,17 @@
+import stdio.h; // the c functionality import
+
+// a dynamic string class definition
+pub class String {
+    // class variables are always public
+    str cstr;
+
+    // the constructor
+    pub fun __init__(val: str) void {
+        this.cstr = val;
+    }
+}
+
+pub fun main() void {
+    String s = new String("Hello world");
+    pritnf("%s\n", s.cstr); // call c pritnf
+}

@@ -1,4 +1,6 @@
+import io; // the input output library
 
+// the pub means that the function can be seen/used in other functions
 pub fun main() -> void {
     print(add(9+10));
 }
