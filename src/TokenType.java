@@ -18,6 +18,14 @@ public enum TokenType {
     SLASH,          // /
     PERCENT,        // %
 
+    // logical
+    EQUAL_EQUAL,    // ==
+    LESS, GREATER,  // < >
+    LESS_EQUAL,     // <=
+    GREATER_EQUAL,  // >=
+    BANG,           // !
+    BANG_EQUAL,     // !=
+
     // colons
     COLON,          // :
     SEMICOLON,      // ;
@@ -35,6 +43,10 @@ public enum TokenType {
     PRIV("priv"),
     FUN("fun"),
     CLASS("class"),
+    NEW("new"),
+    THIS("this"),
+    IMPORT("import"),
+    VAR("var"),
 
     // other
     EOF,        // the end of file

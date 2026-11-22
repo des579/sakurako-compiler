@@ -10,10 +10,18 @@ public class Lexer {
     public ArrayList<Token> tokens = new ArrayList<Token>(); 
     public ArrayList<Error> errors = new ArrayList<Error>();
 
-    public Lexer(String data) {
+    public void tokenize(String data) {
         this.data = data;
+        this.reset();
         this.process();
-        this.addToken(TokenType.EOF);
+    }
+
+    private void reset() {
+        this.line = 1;
+        this.tokens.clear();
+        this.errors.clear();
+        this.posStart = 0;
+        this.posCurrent = 0;
     }
 
     private void process() {
@@ -22,6 +30,7 @@ public class Lexer {
             char ch = this.advance();
             this.processCh(ch);
         }
+        this.addToken(TokenType.EOF);
     }
 
     private void processCh(char ch) {
@@ -62,7 +71,30 @@ public class Lexer {
 
             // other operators
             case '=':
-                this.addToken(TokenType.EQUAL);
+                if (this.peek() == '=')
+                    this.addToken(TokenType.EQUAL_EQUAL);
+                else
+                    this.addToken(TokenType.EQUAL);
+                break;
+
+            // logical
+            case '<':
+                if (this.peek() == '=')
+                    this.addToken(TokenType.LESS_EQUAL);
+                else
+                    this.addToken(TokenType.LESS);
+                break;
+            case '>':
+                if (this.peek() == '=')
+                    this.addToken(TokenType.GREATER_EQUAL);
+                else
+                    this.addToken(TokenType.GREATER);
+                break;
+            case '!':
+                if (this.peek() == '=')
+                    this.addToken(TokenType.BANG_EQUAL);
+                else 
+                    this.addToken(TokenType.BANG);
                 break;
 
             // parentheses
@@ -109,7 +141,7 @@ public class Lexer {
         while (this.peek() != '"')
             this.advance();
 
-        String str = this.data.substring(this.posStart, this.posCurrent);
+        String str = this.data.substring(this.posStart + 1, this.posCurrent);
         this.posCurrent++; // skip "
         this.addToken(TokenType.STRING, str);
     }
@@ -145,11 +177,14 @@ public class Lexer {
     }
 
     private void handleIdentifier() {
-        while (Character.isAlphabetic(this.peek()))
+        while (Character.isAlphabetic(this.peek()) || this.peek() == '_' || Character.isDigit(this.peek()))
             this.advance();
 
-        String numStr = this.data.substring(this.posStart, this.posCurrent);
-        this.addToken(TokenType.IDENTIFIER, numStr);
+        String str = this.data.substring(this.posStart, this.posCurrent);
+        TokenType t = TokenType.getTypeFromKeyword(str);
+        if (t == null)
+            t = TokenType.IDENTIFIER;
+        this.addToken(t, str);
     }
 
     private void createError(String message) {

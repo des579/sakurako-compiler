@@ -12,7 +12,8 @@ public class Main {
         String filename = argv[0];
         String data = Files.readString(Path.of(filename));
 
-        Lexer lexer = new Lexer(data);
+        Lexer lexer = new Lexer();
+        lexer.tokenize(data);
 
         for (Error error : lexer.errors) {
             System.out.println("ERROR: " + error.message);
@@ -22,6 +23,5 @@ public class Main {
             System.out.println("Token: " + token.type + " " + token.literal);
         }
 
-        System.out.println("Hello world");
     }
 }
