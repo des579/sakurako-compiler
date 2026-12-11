@@ -10,6 +10,7 @@ public enum TokenType {
     FALSE("false"),          // false 
     NUMBER_INT,     // 68
     NUMBER_FLOAT,   // 6.8
+    NIL("nil"),     // e.g. the c NULL
     
     // math operators
     PLUS,           // +

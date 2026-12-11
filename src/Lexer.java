@@ -160,7 +160,7 @@ public class Lexer {
 
     private void handleNumber() {
         int dots = 0;
-        while (Character.isDigit(this.peek()) || this.peek() != '.') {
+        while (Character.isDigit(this.peek()) || this.peek() == '.') {
             if (this.peek() == '.')
                 dots++;
             else if (dots == 1)
